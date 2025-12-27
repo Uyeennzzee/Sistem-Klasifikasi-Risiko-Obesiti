@@ -1,0 +1,4 @@
+faktor_risiko,kepentingan,intervensi,sasaran,aktiviti
+Umur (>21.5 tahun),0.236609953460774,Program kesedaran kesihatan untuk pelajar senior,Pelajar tahun 3 & ke atas,Health screening berkala + nutrition workshop
+Aktiviti Fizikal Rendah,0.12146370208755042,Program Senaman Terstruktur,Pelajar dengan aktiviti <3 kali/minggu,"Squad training, sports club, fitness challenge"
+Kualiti/Kuantiti Tidur,0.0888854189438181,Program Kesedaran Tidur Sihat,Pelajar dengan <7 jam tidur/hari,Sleep hygiene workshop + relaxation techniques

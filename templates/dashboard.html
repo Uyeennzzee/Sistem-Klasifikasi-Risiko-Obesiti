@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Ramalan Risiko Obesiti - UPNM</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(to right, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .welcome-message {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #e9ecef;
+            text-align: center;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .welcome-message span {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .form-container {
+            padding: 30px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: #f8f9fa;
+            border-left: 4px solid #4CAF50;
+            transition: all 0.3s ease;
+        }
+
+        .question:hover {
+            background: #e8f5e9;
+            transform: translateX(3px);
+        }
+
+        .question label {
+            display: block;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .question select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+            background: white;
+            color: #333;
+        }
+
+        .question select:focus {
+            outline: none;
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+
+        .btn-submit {
+            background: linear-gradient(to right, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.5);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+
+        .progress-container {
+            margin: 20px 30px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 10px;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: #c8e6c9;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .section-title {
+            font-size: 20px;
+            color: #4CAF50;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e8f5e9;
+        }
+
+        .result-container {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            background: #e8f5e9;
+            margin: 20px;
+            border-radius: 10px;
+            border: 3px solid #4CAF50;
+        }
+
+        .result-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .result-keputusan {
+            font-size: 32px;
+            color: #e74c3c;
+            margin: 20px 0;
+            font-weight: 800;
+        }
+
+        .result-message {
+            font-size: 16px;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .probability-display {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .probability-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 150px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .probability-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .probability-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4CAF50;
+        }
+
+        .alert {
+            padding: 15px;
+            margin: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eee;
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+            .header {
+                padding: 20px;
+            }
+            .form-container {
+                padding: 20px;
+            }
+                    .interventions-container {
+                background: #e8f5e9;
+                padding: 20px;
+                border-radius: 10px;
+                margin-top: 20px;
+                border: 2px solid #4CAF50;
+            }
+
+            .intervention-item {
+                transition: all 0.3s ease;
+            }
+
+            .intervention-item:hover {
+                transform: translateX(5px);
+                box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            }
+
+            .urgency-high {
+                border-left-color: #e74c3c !important;
+                background: #ffebee !important;
+            }
+
+            .urgency-medium {
+                border-left-color: #f39c12 !important;
+                background: #fff3cd !important;
+            }
+
+            .urgency-low {
+                border-left-color: #27ae60 !important;
+                background: #d4edda !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏥 SISTEM RAMALAN RISIKO OBESITI</h1>
+            <p>Universiti Pertahanan Nasional Malaysia (UPNM)</p>
+            <p style="margin-top: 10px; font-size: 14px; opacity: 0.8;">Menggunakan 24 Faktor Gaya Hidup</p>
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="welcome-message">
+            Selamat datang!<br>
+            Sila isi <strong>24 soalan</strong> berkaitan gaya hidup anda.
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-text">
+                <span>Soalan Dijawab</span>
+                <span id="current-question">0</span>/24
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- Alert Messages -->
+        <div id="alert-container" class="alert"></div>
+
+        <!-- Result Display -->
+        <div id="result-container" class="result-container">
+            <h2 class="result-title">🎯 KEPUTUSAN RAMALAN RISIKO</h2>
+            <div id="result-keputusan" class="result-keputusan">[Mengira...]</div>
+            <div id="result-message" class="result-message"></div>
+
+            <!-- Probability Display
+            <div id="probability-display" class="probability-display" style="display: none;">
+                <div class="probability-item">
+                    <div class="probability-label">Risiko Rendah</div>
+                    <div id="prob-rendah" class="probability-value">0%</div>
+                </div>
+                <div class="probability-item">
+                    <div class="probability-label">Risiko Sederhana</div>
+                    <div id="prob-sederhana" class="probability-value">0%</div>
+                </div>
+                <div class="probability-item">
+                    <div class="probability-label">Risiko Tinggi</div>
+                    <div id="prob-tinggi" class="probability-value">0%</div>
+                </div>
+            </div> -->
+
+            <button onclick="resetForm()" style="margin-top: 20px; padding: 10px 25px; background: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;">
+                📝 Ramalan Baru
+            </button>
+        </div>
+
+        <!-- Form Soalan - 24 FEATURES EXACT -->
+        <form id="obesity-form">
+            <div class="form-container">
+                <!-- Section 1: Demografi -->
+                <div class="section-title">📋 DEMOGRAFI</div>
+
+                <!-- 1. Umur -->
+                <div class="question">
+                    <label>1. Umur <span style="color: #e74c3c;">*</span></label>
+                    <select name="Umur" required>
+                        <option value="">-- Pilih Umur --</option>
+                        <option value="1">18-20 tahun</option>
+                        <option value="2">21-23 tahun</option>
+                        <option value="3">24-26 tahun</option>
+                        <option value="4">27-29 tahun</option>
+                        <option value="5">30 tahun ke atas</option>
+                    </select>
+                </div>
+
+                <!-- Section 2: Aktiviti Fizikal -->
+                <div class="section-title">🏃 AKTIVITI FIZIKAL</div>
+
+                <!-- 2. Jenis Aktiviti -->
+                <div class="question">
+                    <label>2. Apakah jenis aktiviti fizikal yang anda lakukan? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Apakah_jenis_aktiviti_fizikal_yang_anda_lakukan" required>
+                        <option value="">-- Pilih Jenis Aktiviti --</option>
+                        <option value="1">Berjalan kaki sahaja, Kerja rumah dan membeli-belah</option>
+                        <option value="2">Senaman aerobik (joging, berenang)</option>
+                        <option value="3">Sukan berpasukan (bola sepak, bola keranjang)</option>
+                        <option value="4">Latihan kekuatan (angkat berat, resistance band)</option>
+                        <option value="5">Yoga/Pilates</option>
+                    </select>
+                </div>
+
+                <!-- 3. Kekerapan Aktiviti -->
+                <div class="question">
+                    <label>3. Berapa kerap anda melakukan aktiviti fizikal/senaman dalam seminggu? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Berapa_kerap_anda_melakukan_aktiviti_fizikal_atau_senaman_dalam_seminggu" required>
+                        <option value="">-- Pilih Kekerapan --</option>
+                        <option value="1">3–4 kali seminggu</option>
+                        <option value="2">Setiap hari</option>
+                        <option value="3">Tidak pernah</option>
+                        <option value="4">1–2 kali seminggu</option>
+                    </select>
+                </div>
+
+                <!-- 4. Intensiti Aktiviti -->
+                <div class="question">
+                    <label>4. Apakah tahap intensiti aktiviti fizikal anda dalam seminggu? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Apakah_tahap__intensiti_aktiviti_fizikal_anda_dalam_seminggu" required>
+                        <option value="">-- Pilih Intensiti --</option>
+                        <option value="1">Sederhana (30–59 minit)</option>
+                        <option value="2">Tinggi (≥ 60 minit)</option>
+                        <option value="3">Tidak aktif (tiada aktiviti)</option>
+                        <option value="4">Rendah (< 30 minit)</option>
+                    </select>
+                </div>
+
+                <!-- 5. Aktiviti Berkala di Kampus -->
+                <div class="question">
+                    <label>5. Adakah anda terlibat dalam aktiviti fizikal secara berkala di kampus? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_terlibat_dalam_aktiviti_fizikal_secara_berkala_di_kampus_contohnya_PT_sukan_kokurikulum_kawad" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Ya</option>
+                        <option value="2">Tidak</option>
+                        <option value="3">Kadang-Kadang</option>
+                    </select>
+                </div>
+
+                <!-- Section 3: Pemakanan -->
+                <div class="section-title">🍎 POLA PEMAKANAN</div>
+
+                <!-- 6. Buah & Sayur -->
+                <div class="question">
+                    <label>6. Berapa jumlah hidangan buah dan sayur yang anda ambil setiap hari? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Berapa_jumlah_hidangan_buah_dan_sayur_yang_anda_ambil_setiap_hari" required>
+                        <option value="">-- Pilih Bilangan Hidangan --</option>
+                        <option value="1">1–2 hidangan</option>
+                        <option value="2">3–4 hidangan</option>
+                        <option value="3">Kurang daripada 1 hidangan</option>
+                        <option value="4">5 atau lebih hidangan</option>
+                    </select>
+                </div>
+
+                <!-- 7. Karbohidrat -->
+                <div class="question">
+                    <label>7. Berapakah kekerapan pengambilan makanan berkarbohidrat dalam sehari? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Berapakah_kekerapan_pengambilan_makanan_berkarbohidrat_seperti_nasi_roti_mi_kentang_dan_sebagainya_dalam_sehari" required>
+                        <option value="">-- Pilih Kekerapan --</option>
+                        <option value="1">3–4 hidangan</option>
+                        <option value="2">1–2 hidangan</option>
+                        <option value="3">Kurang daripada 1 hidangan</option>
+                        <option value="4">5 atau lebih hidangan</option>
+                    </select>
+                </div>
+
+                <!-- 8. Sumber Protein -->
+                <div class="question">
+                    <label>8. Apakah sumber utama protein anda? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Apakah_sumber_utama_protein_anda" required>
+                        <option value="">-- Pilih Sumber Protein --</option>
+                        <option value="1">Daging tanpa lemak (ayam, ayam belanda)</option>
+                        <option value="2">Ikan dan makanan laut</option>
+                        <option value="3">Daging diproses (sosej, bacon)</option>
+                        <option value="4">Sumber berasaskan tumbuhan (tauhu, kekacang)</option>
+                        <option value="5">Campuran (multiple selections)</option>
+                    </select>
+                </div>
+
+                <!-- 9. Makanan Segera -->
+                <div class="question">
+                    <label>9. Adakah anda kerap mengambil makanan segera atau makanan diproses? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_kerap_mengambil_makanan_segera_atau_makanan_diproses" required>
+                        <option value="">-- Pilih Kekerapan --</option>
+                        <option value="1">Kerap</option>
+                        <option value="2">Kadang-kadang (sekali seminggu atau kurang)</option>
+                        <option value="3">Beberapa kali seminggu</option>
+                        <option value="4">Jarang</option>
+                        <option value="5">Hanya pada majlis khas</option>
+                    </select>
+                </div>
+
+                <!-- 10. Makanan Bergula -->
+                <div class="question">
+                    <label>10. Adakah anda kerap mengambil makanan atau minuman bergula? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_kerap_mengambil_makanan_atau_minuman_bergula" required>
+                        <option value="">-- Pilih Kekerapan --</option>
+                        <option value="1">Kerap</option>
+                        <option value="2">Kadang-kadang</option>
+                        <option value="3">Jarang</option>
+                        <option value="4">Tidak pernah</option>
+                    </select>
+                </div>
+
+                <!-- 11. Kalori vs Tenaga -->
+                <div class="question">
+                    <label>11. Secara umum, adakah anda rasa anda mengambil lebih banyak kalori berbanding tenaga yang anda bakar? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Secara_umum_adakah_anda_rasa_anda_mengambil_lebih_banyak_kalori_berbanding_tenaga_yang_anda_bakar" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Kerap</option>
+                        <option value="2">Kadang-kadang</option>
+                        <option value="3">Jarang</option>
+                        <option value="4">Tidak pernah</option>
+                    </select>
+                </div>
+
+                <!-- Section 4: Pola Tidur -->
+                <div class="section-title">😴 POLA TIDUR</div>
+
+                <!-- 12. Jam Tidur -->
+                <div class="question">
+                    <label>12. Berapa jam tidur anda setiap malam? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Berapa_jam_tidur_anda_setiap_malam" required>
+                        <option value="">-- Pilih Jam Tidur --</option>
+                        <option value="1">4–6 jam</option>
+                        <option value="2">6–8 jam</option>
+                        <option value="3">Kurang daripada 4 jam</option>
+                        <option value="4">Lebih daripada 8 jam</option>
+                    </select>
+                </div>
+
+                <!-- 13. Rehat Cukup -->
+                <div class="question">
+                    <label>13. Sejauh mana anda berasa segar dan cukup rehat selepas bangun tidur? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Sejauh_mana_anda_berasa_segar_dan_cukup_rehat_selepas_bangun_tidur" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Sentiasa</option>
+                        <option value="2">Kadang-Kadang</option>
+                        <option value="3">Jarang</option>
+                        <option value="4">Tidak pernah</option>
+                    </select>
+                </div>
+
+                <!-- 14. Masalah Tidur -->
+                <div class="question">
+                    <label>14. Adakah anda mengalami kesukaran untuk tidur atau mengekalkan tidur? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_mengalami_kesukaran_untuk_tidur_atau_mengekalkan_tidur" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Tidak Pernah</option>
+                        <option value="2">Kadang-Kadang</option>
+                        <option value="3">Jarang</option>
+                        <option value="4">Sentiasa</option>
+                    </select>
+                </div>
+
+                <!-- Section 5: Sejarah Keluarga & Tabiat -->
+                <div class="section-title">👨‍👩‍👧‍👦 SEJARAH KELUARGA & TABIAT</div>
+
+                <!-- 15. Sejarah Diabetes -->
+                <div class="question">
+                    <label>15. Adakah anda mempunyai sejarah keluarga yang menghidap diabetes? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_mempunyai_sejarah_keluarga_yang_menghidap_diabetes" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="0">Tidak</option>
+                        <option value="1">Ya</option>
+                    </select>
+                </div>
+
+                <!-- 16. Sejarah Obesiti -->
+                <div class="question">
+                    <label>16. Adakah anda mempunyai sejarah keluarga yang menghidap obesiti? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_mempunyai_sejarah_keluarga_yang_menghidap_obesiti" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="0">Tidak</option>
+                        <option value="1">Ya</option>
+                    </select>
+                </div>
+
+                <!-- 17. Merokok -->
+                <div class="question">
+                    <label>17. Adakah anda merokok atau menggunakan produk tembakau lain? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_merokok_atau_menggunakan_produk_tembakau_lain" required>
+                        <option value="">-- Pilih Status --</option>
+                        <option value="1">Perokok Aktif</option>
+                        <option value="2">Tidak merokok</option>
+                        <option value="3">Perokok pasif</option>
+                    </select>
+                </div>
+
+                <!-- 18. Masalah Tiga Serangkai -->
+                <div class="question">
+                    <label>18. Adakah anda mempunyai mana-mana masalah berikut? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_mempunyai_mana-mana_masalah_berikut_Masalah_Tiga_Serangkai_Tanda_yang_berkenaan" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Tiada</option>
+                        <option value="2">Tekanan Darah Tinggi</option>
+                        <option value="3">Kencing Manis</option>
+                        <option value="4">Kolestrol Tinggi</option>
+                        <option value="5">Multiple conditions</option>
+                    </select>
+                </div>
+
+                <!-- 19. Perubahan Berat Badan -->
+                <div class="question">
+                    <label>19. Adakah berat badan anda berubah secara ketara dalam setahun yang lalu? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_berat_badan_anda_berubah_secara_ketara_dalam_setahun_yang_lalu" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Stabil</option>
+                        <option value="2">Berat bertambah</option>
+                        <option value="3">Berat menurun</option>
+                        <option value="4">Ya (general)</option>
+                    </select>
+                </div>
+
+                <!-- 20. Program Penurunan Berat -->
+                <div class="question">
+                    <label>20. Pernahkah anda menyertai program penurunan berat badan? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Pernahkah_anda_menyertai_program_penurunan_berat_badan" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Tidak</option>
+                        <option value="2">Ya</option>
+                    </select>
+                </div>
+
+                <!-- Section 6: Pengetahuan & Sokongan -->
+                <div class="section-title">💡 PENGETAHUAN & SOKONGAN</div>
+
+                <!-- 21. Pengetahuan Nutrisi -->
+                <div class="question">
+                    <label>21. Adakah anda tahu kandungan nutrisi makanan yang anda ambil setiap hari? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_tahu_kandungan_nutrisi_makanan_yang_anda_ambil_setiap_hari" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Ya</option>
+                        <option value="2">Tidak</option>
+                        <option value="3">Kadang-Kadang</option>
+                    </select>
+                </div>
+
+                <!-- 22. Sokongan Sosial -->
+                <div class="question">
+                    <label>22. Adakah anda mempunyai sokongan sosial yang menggalakkan gaya hidup sihat? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Adakah_anda_mempunyai_sokongan_sosial_rakan_sebilik_skuad_pensyarah_yang_menggalakkan_gaya_hidup_sihat" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Ya</option>
+                        <option value="2">Tidak</option>
+                        <option value="3">Kadang-Kadang</option>
+                    </select>
+                </div>
+
+                <!-- 23. Kemudahan Kampus -->
+                <div class="question">
+                    <label>23. Kemudahan apa yang terdapat di dalam kampus UPNM berkaitan gaya hidup sihat? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Kemudahan_apa_yang_terdapat_di_dalam_kampus_UPNM_berkaitan_gaya_hidup_sihat" required>
+                        <option value="">-- Pilih Kemudahan --</option>
+                        <option value="1">Laluan berjalan kaki atau berbasikal</option>
+                        <option value="2">Gelanggang/Padang sukan</option>
+                        <option value="3">Gimnasium/Pusat kecergasan</option>
+                        <option value="4">Laluan + Gelanggang</option>
+                        <option value="5">Gimnasium + Gelanggang</option>
+                        <option value="6">Laluan + Gimnasium</option>
+                        <option value="7">Semua kemudahan</option>
+                    </select>
+                </div>
+
+                <!-- 24. Makanan Kafeteria -->
+                <div class="question">
+                    <label>24. Bagaimana ketersediaan makanan di kafeteria atau kantin UPNM? <span style="color: #e74c3c;">*</span></label>
+                    <select name="Bagaimana_ketersediaan_makanan_di_kafeteria_atau_kantin_UPNM" required>
+                        <option value="">-- Pilih Jawapan --</option>
+                        <option value="1">Pilihan makanan sihat terhad</option>
+                        <option value="2">Pilihan makanan sihat mudah diperoleh</option>
+                        <option value="3">Kebanyakan makanan tidak sihat</option>
+                        <option value="4">Kebanyakan makanan segera</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit" id="submit-btn">
+                    🚀 DAPATKAN RAMALAN RISIKO
+                </button>
+            </div>
+        </form>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2024 UPNM - Sistem Ramalan Risiko Obesiti. Hak Cipta Terpelihara.</p>
+            <p>Menggunakan 24 faktor gaya hidup untuk ramalan yang tepat.</p>
+        </div>
+    </div>
+
+    <script>
+        // Configuration - GANTI DENGAN PORT BACKEND ANDA
+        const API_BASE_URL = 'http://localhost:5000';
+
+        // DOM Elements
+        const obesityForm = document.getElementById('obesity-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const resultContainer = document.getElementById('result-container');
+        const alertContainer = document.getElementById('alert-container');
+        const progressFill = document.getElementById('progress-fill');
+        const currentQuestion = document.getElementById('current-question');
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            updateProgress();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Form submit
+            obesityForm.addEventListener('submit', handleFormSubmit);
+
+            // Auto update progress on input
+            document.querySelectorAll('select').forEach(select => {
+                select.addEventListener('change', updateProgress);
+            });
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const questions = document.querySelectorAll('.question');
+            let answered = 0;
+
+            questions.forEach(q => {
+                const select = q.querySelector('select');
+                if (select && select.value !== '') {
+                    answered++;
+                }
+            });
+
+            const total = questions.length;
+            const percentage = (answered / total) * 100;
+
+            currentQuestion.textContent = answered;
+            progressFill.style.width = `${percentage}%`;
+        }
+
+        // Show alert message
+        function showAlert(message, type = 'danger') {
+            alertContainer.textContent = message;
+            alertContainer.className = `alert alert-${type}`;
+            alertContainer.style.display = 'block';
+
+            if (type === 'success') {
+                setTimeout(() => {
+                    alertContainer.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Hide alert
+        function hideAlert() {
+            alertContainer.style.display = 'none';
+        }
+
+        // Handle form submission
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+
+            // Validate all required fields
+            const requiredFields = obesityForm.querySelectorAll('[required]');
+            let isValid = true;
+            let firstInvalidField = null;
+
+            requiredFields.forEach(field => {
+                if (!field.value || field.value.toString().trim() === '') {
+                    isValid = false;
+                    field.style.borderColor = '#e74c3c';
+
+                    if (!firstInvalidField) {
+                        firstInvalidField = field;
+                    }
+                } else {
+                    field.style.borderColor = '#4CAF50';
+                }
+            });
+
+            if (!isValid) {
+                showAlert('Sila isi semua soalan yang wajib diisi (ditanda dengan *).', 'danger');
+                if (firstInvalidField) {
+                    firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalidField.focus();
+                }
+                return;
+            }
+
+            // Show loading
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '⏳ Memproses Ramalan...';
+            submitBtn.disabled = true;
+
+            try {
+                // Get form data
+                const formData = new FormData(obesityForm);
+                const data = Object.fromEntries(formData.entries());
+
+                // Convert numeric values
+                Object.keys(data).forEach(key => {
+                    if (data[key] !== '' && !isNaN(data[key])) {
+                        data[key] = parseInt(data[key]);
+                    }
+                });
+
+                // Debug log
+                console.log('Data untuk model:', data);
+                console.log('Jumlah features:', Object.keys(data).length);
+
+                // Send to API
+                const response = await fetch(`${API_BASE_URL}/predict`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(data)
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    // Show result
+                    showResult(result);
+                    showAlert('Ramalan berjaya dihasilkan!', 'success');
+
+                    // Hide form
+                    obesityForm.style.display = 'none';
+
+                    // Scroll to result
+                    resultContainer.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    throw new Error(result.error || `HTTP ${response.status}`);
+                }
+            } catch (error) {
+                console.error('Prediction error:', error);
+                showAlert(`Ralat: ${error.message}. Sila pastikan backend berjalan.`, 'danger');
+            } finally {
+                // Restore button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        // Show prediction result
+        function showResult(result) {
+            console.log('Result dari API:', result);
+
+            let prediction = result.prediction || result.class || 'Risiko Sederhana';
+            let probabilities = result.probabilities || result.probability || [0.33, 0.33, 0.34];
+
+            // Convert if prediction is numeric
+            if (typeof prediction === 'number') {
+                if (prediction === 0) prediction = 'Risiko_Rendah';
+                else if (prediction === 1) prediction = 'Risiko_Sederhana';
+                else if (prediction === 2) prediction = 'Risiko_Tinggi';
+            }
+
+            // Clean up prediction string
+            prediction = prediction.replace('_', ' ');
+
+            // Set result text
+            document.getElementById('result-keputusan').textContent = prediction;
+
+            // Set message based on risk level
+            let message = '';
+            let color = '#4CAF50';
+
+            if (prediction.includes('Rendah')) {
+                message = 'Tahniah! Anda mempunyai risiko obesiti yang rendah. Teruskan amalan gaya hidup sihat anda.';
+                color = '#27ae60';
+            } else if (prediction.includes('Sederhana')) {
+                message = 'Anda mempunyai risiko obesiti yang sederhana. Pertimbangkan untuk memperbaiki beberapa aspek gaya hidup.';
+                color = '#f39c12';
+            } else if (prediction.includes('Tinggi')) {
+                message = 'Anda mempunyai risiko obesiti yang tinggi. Disyorkan untuk berjumpa dengan pakar pemakanan atau doktor.';
+                color = '#e74c3c';
+            }
+
+            document.getElementById('result-keputusan').style.color = color;
+            document.getElementById('result-message').textContent = message;
+
+            // Update probabilities if available
+            // if (Array.isArray(probabilities) && probabilities.length >= 3) {
+                // document.getElementById('prob-rendah').textContent = `${(probabilities[0] * 100).toFixed(1)}%`;
+                // document.getElementById('prob-sederhana').textContent = `${(probabilities[1] * 100).toFixed(1)}%`;
+                // document.getElementById('prob-tinggi').textContent = `${(probabilities[2] * 100).toFixed(1)}%`;
+                // document.getElementById('probability-display').style.display = 'flex';
+            // } else if (probabilities && typeof probabilities === 'object') {
+                // Jika probabilities dalam bentuk object
+                // if (probabilities.Risiko_Rendah !== undefined) {
+                //     document.getElementById('prob-rendah').textContent = `${(probabilities.Risiko_Rendah * 100).toFixed(1)}%`;
+                // }
+                // if (probabilities.Risiko_Sederhana !== undefined) {
+                //     document.getElementById('prob-sederhana').textContent = `${(probabilities.Risiko_Sederhana * 100).toFixed(1)}%`;
+                // }
+                // if (probabilities.Risiko_Tinggi !== undefined) {
+                //     document.getElementById('prob-tinggi').textContent = `${(probabilities.Risiko_Tinggi * 100).toFixed(1)}%`;
+                // }
+                // document.getElementById('probability-display').style.display = 'flex';
+            // }
+                // Show interventions jika ada
+                if (result.interventions) {
+                    let interventionsHTML = '<div class="interventions-container" style="margin-top: 20px; text-align: left;">';
+                    interventionsHTML += `<h3 style="color: #2c3e50; margin-bottom: 15px;">${result.urgency_info ? result.urgency_info.icon + ' ' + result.urgency_info.keyword + ' - ' + result.urgency_info.urgency.toUpperCase() : '🎯 CADANGAN INTERVENSI'}</h3>`;
+
+                    result.interventions.forEach((intervention, index) => {
+                        interventionsHTML += `
+                            <div class="intervention-item" style="background: ${index % 2 === 0 ? '#f8f9fa' : 'white'};
+                                    padding: 15px; margin: 10px 0; border-radius: 8px; border-left: 4px solid #4CAF50;">
+                                <div style="font-size: 15px; line-height: 1.5;">${intervention.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</div>
+                            </div>
+                        `;
+                    });
+
+                    interventionsHTML += '</div>';
+
+                        // Add to result message
+                        document.getElementById('result-message').innerHTML += interventionsHTML;
+                    }
+            resultContainer.style.display = 'block';
+        }
+
+        // Reset form for new prediction
+        function resetForm() {
+            obesityForm.reset();
+            resultContainer.style.display = 'none';
+            obesityForm.style.display = 'block';
+            updateProgress();
+            hideAlert();
+
+            // Reset border colors
+            document.querySelectorAll('select').forEach(select => {
+                select.style.borderColor = '#ddd';
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

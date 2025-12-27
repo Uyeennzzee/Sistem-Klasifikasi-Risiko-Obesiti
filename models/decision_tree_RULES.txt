@@ -1,0 +1,49 @@
+DECISION TREE RULES - SISTEM RAMALAN RISIKO OBESITI
+======================================================================
+KONSEP: Model menggunakan faktor gaya hidup untuk ramalan risiko
+BMI digunakan sebagai benchmark training sahaja
+======================================================================
+
+Depth: 5, Leaves: 14
+======================================================================
+
+|--- Umur <= 1.500
+|   |--- Berapa_kerap_anda_melakukan_aktiviti_fizikal_atau_senaman_dalam_seminggu <= 2.500
+|   |   |--- Adakah_anda_mempunyai_sejarah_keluarga_yang_menghidap_diabetes <= 0.500
+|   |   |   |--- Adakah_anda_mengalami_kesukaran_untuk_tidur_atau_mengekalkan_tidur <= 3.500
+|   |   |   |   |--- weights: [22.000, 0.000, 0.000] class: 0
+|   |   |   |--- Adakah_anda_mengalami_kesukaran_untuk_tidur_atau_mengekalkan_tidur >  3.500
+|   |   |   |   |--- weights: [5.000, 0.000, 1.000] class: 0
+|   |   |--- Adakah_anda_mempunyai_sejarah_keluarga_yang_menghidap_diabetes >  0.500
+|   |   |   |--- Adakah_anda_kerap_mengambil_makanan_atau_minuman_bergula <= 2.500
+|   |   |   |   |--- weights: [7.000, 0.000, 0.000] class: 0
+|   |   |   |--- Adakah_anda_kerap_mengambil_makanan_atau_minuman_bergula >  2.500
+|   |   |   |   |--- weights: [3.000, 3.000, 1.000] class: 0
+|   |--- Berapa_kerap_anda_melakukan_aktiviti_fizikal_atau_senaman_dalam_seminggu >  2.500
+|   |   |--- Berapa_jam_tidur_anda_setiap_malam <= 1.500
+|   |   |   |--- Apakah_tahap__intensiti_aktiviti_fizikal_anda_dalam_seminggu <= 2.500
+|   |   |   |   |--- weights: [7.000, 0.000, 0.000] class: 0
+|   |   |   |--- Apakah_tahap__intensiti_aktiviti_fizikal_anda_dalam_seminggu >  2.500
+|   |   |   |   |--- weights: [2.000, 3.000, 0.000] class: 1
+|   |   |--- Berapa_jam_tidur_anda_setiap_malam >  1.500
+|   |   |   |--- Kemudahan_apa_yang_terdapat_di_dalam_kampus_UPNM_berkaitan_gaya_hidup_sihat <= 2.500
+|   |   |   |   |--- weights: [0.000, 4.000, 1.000] class: 1
+|   |   |   |--- Kemudahan_apa_yang_terdapat_di_dalam_kampus_UPNM_berkaitan_gaya_hidup_sihat >  2.500
+|   |   |   |   |--- weights: [3.000, 1.000, 1.000] class: 0
+|--- Umur >  1.500
+|   |--- Adakah_berat_badan_anda_berubah_secara_ketara_dalam_setahun_yang_lalu <= 1.500
+|   |   |--- Umur <= 2.500
+|   |   |   |--- Adakah_anda_mempunyai_sokongan_sosial_rakan_sebilik_skuad_pensyarah_yang_menggalakkan_gaya_hidup_sihat <= 1.500
+|   |   |   |   |--- weights: [4.000, 3.000, 0.000] class: 0
+|   |   |   |--- Adakah_anda_mempunyai_sokongan_sosial_rakan_sebilik_skuad_pensyarah_yang_menggalakkan_gaya_hidup_sihat >  1.500
+|   |   |   |   |--- Kemudahan_apa_yang_terdapat_di_dalam_kampus_UPNM_berkaitan_gaya_hidup_sihat <= 2.500
+|   |   |   |   |   |--- weights: [8.000, 0.000, 0.000] class: 0
+|   |   |   |   |--- Kemudahan_apa_yang_terdapat_di_dalam_kampus_UPNM_berkaitan_gaya_hidup_sihat >  2.500
+|   |   |   |   |   |--- weights: [3.000, 2.000, 0.000] class: 0
+|   |   |--- Umur >  2.500
+|   |   |   |--- weights: [1.000, 3.000, 1.000] class: 1
+|   |--- Adakah_berat_badan_anda_berubah_secara_ketara_dalam_setahun_yang_lalu >  1.500
+|   |   |--- Sejauh_mana_anda_berasa_segar_dan_cukup_rehat_selepas_bangun_tidur <= 1.500
+|   |   |   |--- weights: [3.000, 6.000, 0.000] class: 1
+|   |   |--- Sejauh_mana_anda_berasa_segar_dan_cukup_rehat_selepas_bangun_tidur >  1.500
+|   |   |   |--- weights: [1.000, 3.000, 5.000] class: 2
