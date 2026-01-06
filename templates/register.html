@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Akaun - Sistem Klasifikasi Risiko Obesiti Menggunakan Decision Tree Algorithm di UPNM</title>
+    <title>Daftar Akaun - Sistem Klasifikasi Risiko Obesiti</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -11,146 +11,178 @@
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
-            align-items: center;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 15px;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
         }
+
         .register-container {
             max-width: 500px;
             width: 100%;
             margin: 0 auto;
         }
+
         .card {
             border-radius: 15px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             border: none;
+            overflow: hidden;
         }
+
         .card-header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            border-radius: 15px 15px 0 0 !important;
-            padding: 25px;
+            padding: 20px;
+            text-align: center;
         }
+
         .card-body {
-            padding: 30px;
+            padding: 25px 30px;
         }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-img {
+            max-width: 110px;
+            height: auto;
+            margin-bottom: 10px;
+            filter: drop-shadow(0px 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .logo h4 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #333;
+            margin-top: 10px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        .input-group-text {
+            background-color: #f8f9fa;
+            color: #667eea;
+        }
+
         .form-control {
             padding: 12px 15px;
             border-radius: 8px;
             border: 1px solid #ddd;
-            margin-bottom: 20px;
             transition: all 0.3s;
         }
+
         .form-control:focus {
             border-color: #667eea;
             box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
         }
+
+        .password-strength {
+            height: 5px;
+            background: #eee;
+            border-radius: 3px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            background: #dc3545;
+            transition: width 0.3s;
+        }
+
         .btn-register {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             border: none;
-            padding: 12px 30px;
+            padding: 12px;
             font-weight: 600;
             width: 100%;
             border-radius: 8px;
             color: white;
             transition: all 0.3s;
+            margin-top: 10px;
         }
+
         .btn-register:hover {
             transform: translateY(-2px);
             box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
         }
+
         .login-link {
             text-align: center;
             margin-top: 20px;
             color: #666;
+            font-size: 0.9rem;
         }
+
         .login-link a {
             color: #667eea;
             text-decoration: none;
             font-weight: 600;
         }
-        .login-link a:hover {
-            text-decoration: underline;
-        }
-        .logo {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-        .logo i {
-            font-size: 3rem;
-            color: #667eea;
-            margin-bottom: 10px;
-        }
-        .password-strength {
-            height: 5px;
-            background: #eee;
-            border-radius: 3px;
-            margin-top: -15px;
-            margin-bottom: 15px;
-            overflow: hidden;
-        }
-        .password-strength-bar {
-            height: 100%;
-            width: 0%;
-            background: #dc3545;
-            transition: width 0.3s, background 0.3s;
-        }
-        .form-label {
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 8px;
-        }
+
         .error-message {
             color: #dc3545;
-            font-size: 0.875rem;
-            margin-top: -15px;
-            margin-bottom: 15px;
+            font-size: 0.8rem;
+            margin-top: 5px;
             display: none;
+        }
+
+        @media (max-height: 750px) {
+            body { padding: 20px 10px; }
+            .logo-img { max-width: 80px; }
         }
     </style>
 </head>
 <body>
+
     <div class="container">
         <div class="register-container">
             <div class="card">
-                <div class="card-header text-center">
+                <div class="card-header">
                     <h3 class="mb-0"><i class="fas fa-user-plus me-2"></i>Daftar Akaun Baru</h3>
-                    <p class="mb-0 mt-2 opacity-75">Sila isi maklumat di bawah</p>
                 </div>
                 <div class="card-body">
                     <div class="logo">
-                        <i class="fas fa-weight-scale"></i>
-                        <h4>Sistem Klasifikasi Risiko Obesiti</h4>
+                        <img src="{{ url_for('static', filename='logo_upnm.jpeg') }}" alt="Logo UPNM" class="logo-img">
+                        <h4>Sistem Klasifikasi Risiko Obesiti Menggunakan Algoritma Decision Tree di UPNM</h4>
                     </div>
 
                     <form id="registerForm">
                         <div class="mb-3">
-                            <label for="username" class="form-label">Username</label>
+                            <label class="form-label">Nama Pengguna</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input type="text" class="form-control" id="username"
-                                       placeholder="Masukkan username" required>
+                                <input type="text" class="form-control" id="username" placeholder="Masukkan nama pengguna" required>
                             </div>
                             <div id="usernameError" class="error-message"></div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="email" class="form-label">Email</label>
+                            <label class="form-label">Email</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-envelope"></i></span>
-                                <input type="email" class="form-control" id="email"
-                                       placeholder="contoh: nama@email.com" required>
+                                <input type="email" class="form-control" id="email" placeholder="contoh: nama@email.com" required>
                             </div>
                             <div id="emailError" class="error-message"></div>
                         </div>
 
                         <div class="mb-3">
-                            <label for="password" class="form-label">Kata Laluan</label>
+                            <label class="form-label">Kata Laluan</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-lock"></i></span>
-                                <input type="password" class="form-control" id="password"
-                                       placeholder="Minimum 6 karakter" required>
-                                <button class="btn btn-outline-secondary" type="button"
-                                        id="togglePassword">
+                                <input type="password" class="form-control" id="password" placeholder="Minimum 6 karakter" required>
+                                <button class="btn btn-outline-secondary" type="button" id="togglePassword">
                                     <i class="fas fa-eye"></i>
                                 </button>
                             </div>
@@ -161,11 +193,10 @@
                         </div>
 
                         <div class="mb-4">
-                            <label for="confirmPassword" class="form-label">Ulang Kata Laluan</label>
+                            <label class="form-label">Ulang Kata Laluan</label>
                             <div class="input-group">
                                 <span class="input-group-text"><i class="fas fa-lock"></i></span>
-                                <input type="password" class="form-control" id="confirmPassword"
-                                       placeholder="Ulang kata laluan" required>
+                                <input type="password" class="form-control" id="confirmPassword" placeholder="Ulang kata laluan" required>
                             </div>
                             <div id="confirmPasswordError" class="error-message"></div>
                         </div>
@@ -182,7 +213,7 @@
                         </button>
 
                         <div class="login-link">
-                            Sudah ada akaun? <a href="login">Login di sini</a>
+                            Sudah ada akaun? <a href="/login">Log masuk di sini</a>
                         </div>
                     </form>
                 </div>
@@ -190,7 +221,6 @@
         </div>
     </div>
 
-    <!-- Terms Modal -->
     <div class="modal fade" id="termsModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -200,12 +230,8 @@
                 </div>
                 <div class="modal-body">
                     <p>1. Data kesihatan anda akan diproses untuk tujuan prediksi obesiti sahaja.</p>
-                    <p>2. Maklumat peribadi akan dijaga kerahsiaan.</p>
-                    <p>3. Hasil prediksi adalah sebagai rujukan sahaja, bukan pengganti nasihat doktor.</p>
-                    <p>4. Anda bertanggungjawab atas kesahihan maklumat yang diberikan.</p>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+                    <p>2. Maklumat peribadi akan dijaga kerahsiaan mengikut polisi universiti.</p>
+                    <p>3. Hasil prediksi adalah sebagai rujukan sahaja.</p>
                 </div>
             </div>
         </div>
@@ -213,19 +239,15 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        const API_BASE = 'http://localhost:5000/api';
+
         // Toggle Password Visibility
         document.getElementById('togglePassword').addEventListener('click', function() {
             const passwordInput = document.getElementById('password');
             const icon = this.querySelector('i');
-            if (passwordInput.type === 'password') {
-                passwordInput.type = 'text';
-                icon.classList.remove('fa-eye');
-                icon.classList.add('fa-eye-slash');
-            } else {
-                passwordInput.type = 'password';
-                icon.classList.remove('fa-eye-slash');
-                icon.classList.add('fa-eye');
-            }
+            passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+            icon.classList.toggle('fa-eye');
+            icon.classList.toggle('fa-eye-slash');
         });
 
         // Password Strength Check
@@ -233,246 +255,70 @@
             const password = this.value;
             const strengthBar = document.getElementById('passwordStrength');
             let strength = 0;
-
             if (password.length >= 6) strength += 25;
             if (/[A-Z]/.test(password)) strength += 25;
             if (/[0-9]/.test(password)) strength += 25;
             if (/[^A-Za-z0-9]/.test(password)) strength += 25;
-
             strengthBar.style.width = strength + '%';
-
-            if (strength < 50) {
-                strengthBar.style.background = '#dc3545';
-            } else if (strength < 75) {
-                strengthBar.style.background = '#ffc107';
-            } else {
-                strengthBar.style.background = '#28a745';
-            }
+            strengthBar.style.background = strength < 50 ? '#dc3545' : (strength < 75 ? '#ffc107' : '#28a745');
         });
 
-        // Form Validation
-        document.getElementById('registerForm').addEventListener('submit', function(e) {
+        // Registration Submission
+        document.getElementById('registerForm').addEventListener('submit', async function(e) {
             e.preventDefault();
 
-            const username = document.getElementById('username').value;
-            const email = document.getElementById('email').value;
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
             const password = document.getElementById('password').value;
             const confirmPassword = document.getElementById('confirmPassword').value;
-            const agreeTerms = document.getElementById('agreeTerms').checked;
-
-            let isValid = true;
 
             // Reset errors
-            document.querySelectorAll('.error-message').forEach(el => {
-                el.style.display = 'none';
-                el.textContent = '';
-            });
+            document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
 
-            // Username validation
-            if (username.length < 3) {
-                document.getElementById('usernameError').textContent = 'Username perlu minimum 3 karakter';
-                document.getElementById('usernameError').style.display = 'block';
-                isValid = false;
-            }
-
-            // Email validation
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                document.getElementById('emailError').textContent = 'Email tidak valid';
-                document.getElementById('emailError').style.display = 'block';
-                isValid = false;
-            }
-
-            // Password validation
-            if (password.length < 6) {
-                document.getElementById('passwordError').textContent = 'Kata laluan perlu minimum 6 karakter';
-                document.getElementById('passwordError').style.display = 'block';
-                isValid = false;
-            }
-
-            // Confirm password
             if (password !== confirmPassword) {
-                document.getElementById('confirmPasswordError').textContent = 'Kata laluan tidak sama';
-                document.getElementById('confirmPasswordError').style.display = 'block';
-                isValid = false;
+                const err = document.getElementById('confirmPasswordError');
+                err.textContent = 'Kata laluan tidak sama';
+                err.style.display = 'block';
+                return;
             }
 
-            // Terms agreement
-            if (!agreeTerms) {
-                alert('Sila setuju dengan Terma & Syarat');
-                isValid = false;
-            }
+            const submitBtn = document.getElementById('submitBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Memproses...';
+            submitBtn.disabled = true;
 
-            if (isValid) {
-                const submitBtn = document.getElementById('submitBtn');
-                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Memproses...';
-                submitBtn.disabled = true;
+            try {
+                const response = await fetch(`${API_BASE}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
 
-                // Simulate API call
-                setTimeout(() => {
-                    alert('Pendaftaran berjaya! Sila login.');
-                    window.location.href = 'login';
-                }, 1500);
-            }
-        });
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-<script>
-    // API Base URL
-    const API_BASE = 'http://localhost:5000/api';
+                const result = await response.json();
 
-    // Toggle Password Visibility
-    document.getElementById('togglePassword').addEventListener('click', function() {
-        const passwordInput = document.getElementById('password');
-        const icon = this.querySelector('i');
-        if (passwordInput.type === 'password') {
-            passwordInput.type = 'text';
-            icon.classList.remove('fa-eye');
-            icon.classList.add('fa-eye-slash');
-        } else {
-            passwordInput.type = 'password';
-            icon.classList.remove('fa-eye-slash');
-            icon.classList.add('fa-eye');
-        }
-    });
-
-    // Password Strength Check
-    document.getElementById('password').addEventListener('input', function() {
-        const password = this.value;
-        const strengthBar = document.getElementById('passwordStrength');
-        let strength = 0;
-
-        if (password.length >= 6) strength += 25;
-        if (/[A-Z]/.test(password)) strength += 25;
-        if (/[0-9]/.test(password)) strength += 25;
-        if (/[^A-Za-z0-9]/.test(password)) strength += 25;
-
-        strengthBar.style.width = strength + '%';
-
-        if (strength < 50) {
-            strengthBar.style.background = '#dc3545';
-        } else if (strength < 75) {
-            strengthBar.style.background = '#ffc107';
-        } else {
-            strengthBar.style.background = '#28a745';
-        }
-    });
-
-    // Form Validation
-    document.getElementById('registerForm').addEventListener('submit', async function(e) {
-        e.preventDefault();
-
-        const username = document.getElementById('username').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const password = document.getElementById('password').value;
-        const confirmPassword = document.getElementById('confirmPassword').value;
-        const agreeTerms = document.getElementById('agreeTerms').checked;
-
-        let isValid = true;
-
-        // Reset errors
-        document.querySelectorAll('.error-message').forEach(el => {
-            el.style.display = 'none';
-            el.textContent = '';
-        });
-
-        // Username validation
-        if (username.length < 3) {
-            document.getElementById('usernameError').textContent = 'Username perlu minimum 3 karakter';
-            document.getElementById('usernameError').style.display = 'block';
-            isValid = false;
-        }
-
-        // Email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            document.getElementById('emailError').textContent = 'Email tidak valid';
-            document.getElementById('emailError').style.display = 'block';
-            isValid = false;
-        }
-
-        // Password validation
-        if (password.length < 6) {
-            document.getElementById('passwordError').textContent = 'Kata laluan perlu minimum 6 karakter';
-            document.getElementById('passwordError').style.display = 'block';
-            isValid = false;
-        }
-
-        // Confirm password
-        if (password !== confirmPassword) {
-            document.getElementById('confirmPasswordError').textContent = 'Kata laluan tidak sama';
-            document.getElementById('confirmPasswordError').style.display = 'block';
-            isValid = false;
-        }
-
-        // Terms agreement
-        if (!agreeTerms) {
-            showAlert('warning', 'Sila setuju dengan Terma & Syarat');
-            isValid = false;
-        }
-
-        if (!isValid) return;
-
-        const submitBtn = document.getElementById('submitBtn');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Memproses...';
-        submitBtn.disabled = true;
-
-        try {
-            // Call Register API
-            const response = await fetch(`${API_BASE}/register`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({ username, email, password })
-            });
-
-            const result = await response.json();
-
-            if (result.success) {
-                showAlert('success', 'Pendaftaran berjaya! Redirect ke login...');
-
-                // Redirect to login after 1.5 seconds
-                setTimeout(() => {
-                    window.location.href = '/login';
-                }, 1500);
-            } else {
-                showAlert('error', result.message || 'Pendaftaran gagal. Sila cuba lagi.');
+                if (result.success) {
+                    showAlert('success', 'Pendaftaran berjaya! Sila login.');
+                    setTimeout(() => window.location.href = '/login', 1500);
+                } else {
+                    showAlert('error', result.message || 'Pendaftaran gagal.');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }
+            } catch (error) {
+                showAlert('error', 'Ralat server. Cuba lagi nanti.');
                 submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
             }
-        } catch (error) {
-            console.error('Register error:', error);
-            showAlert('error', 'Ralat server. Sila cuba lagi.');
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
+        });
+
+        function showAlert(type, message) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `${message}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>`;
+            document.querySelectorAll('.alert').forEach(a => a.remove());
+            const form = document.getElementById('registerForm');
+            form.parentNode.insertBefore(alertDiv, form);
         }
-    });
-
-    // Show alert function
-    function showAlert(type, message) {
-        const alertDiv = document.createElement('div');
-        alertDiv.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show`;
-        alertDiv.role = 'alert';
-        alertDiv.innerHTML = `
-            <strong>${type === 'success' ? 'Berjaya!' : type === 'error' ? 'Ralat!' : 'Perhatian!'}</strong> ${message}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        `;
-
-        // Remove existing alerts
-        document.querySelectorAll('.alert').forEach(alert => alert.remove());
-
-        // Insert at top of form
-        const form = document.getElementById('registerForm');
-        form.parentNode.insertBefore(alertDiv, form);
-
-        // Auto remove after 5 seconds
-        setTimeout(() => {
-            if (alertDiv.parentNode) {
-                alertDiv.remove();
-            }
-        }, 5000);
-    }
     </script>
 </body>
 </html>
