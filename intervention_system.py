@@ -2,6 +2,17 @@
 def generate_smart_interventions(risk_level, user_factors):
     """Hasilkan intervensi pintar berdasarkan kombinasi risiko dan faktor"""
 
+    risk_level_original = risk_level
+    if 'rendah' in risk_level.lower():
+        risk_level = 'Risiko_Rendah'
+    elif 'sederhana' in risk_level.lower():
+        risk_level = 'Risiko_Sederhana'
+    elif 'tinggi' in risk_level.lower():
+        risk_level = 'Risiko_Tinggi'
+    else:
+        risk_level = risk_level_original.strip().title().replace('','_')
+
+    # risk_level = risk_level.replace('', '_')
     # DEFINE TONE/URGENCY SETIAP TAHAP RISIKO
     urgency_levels = {
         'Risiko_Rendah': {
@@ -67,12 +78,22 @@ def generate_smart_interventions(risk_level, user_factors):
 
     # GENERATE INTERVENSI BERDASARKAN FAKTOR YANG ADA
     interventions = []
-    urgency_info = urgency_levels.get(risk_level, urgency_levels['Risiko_Sederhana'])
+    urgency_info = urgency_levels.get(risk_level, urgency_levels[risk_level])
+
+
 
     for factor, is_present in user_factors.items():
         if is_present and factor in factor_interventions:
-            intervention_text = factor_interventions[factor].get(risk_level,
-                                                                 factor_interventions[factor]['Risiko_Sederhana'])
+            intervention_level = risk_level
+            if risk_level == 'Risiko_Rendah':
+                intervention_level = 'Risiko_Rendah'
+            elif risk_level == 'Risiko_Sederhana':
+                intervention_level = 'Risiko_Sederhana'
+            elif risk_level == 'Risiko_Tinggi':
+                intervention_level = 'Risiko_Tinggi'
+
+            intervention_text = factor_interventions[factor].get(intervention_level,
+                                                                 factor_interventions[factor][risk_level])
             interventions.append(intervention_text)
 
     # JIKA TIADA FAKTOR RISIKO (semua sihat)
