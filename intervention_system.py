@@ -27,45 +27,41 @@ def generate_smart_interventions(risk_level, user_factors):
     # INTERVENSI UNTUK SETIAP FAKTOR DALAM BAHASA MELAYU
     factor_interventions = {
         'aktiviti_rendah': {
-            'Risiko_Rendah': "✅ **TERUSKAN usaha**: Tambah 1-2 sesi senaman ringan seminggu untuk pengekalan",
-            'Risiko_Sederhana': "🎯 **PANTAU aktiviti**: Program senaman terkawal 3 kali seminggu dengan pemantauan progress",
-            'Risiko_Tinggi': "🚨 **SEGERA tingkatkan**: Senaman berstruktur 4-5 kali seminggu di bawah pengawasan pakar"
+            'Risiko_Rendah': "✅ **TERUSKAN usaha**: Kekalkan sesi senaman sedia ada, tambah rutin jika perlu + senaman harian seperti naik tangga, berkebun dan berjalan ke kedai boleh dilakukan",
+            'Risiko_Sederhana': "🎯 **PANTAU aktiviti**: Lakukan senaman secara tetap dan berkala sekurang-kurangnya 3-5 hari seminggu + Lakukan senaman aerobik/bersukan",
+            'Risiko_Tinggi': "🚨 **SEGERA tingkatkan**: Kurangkan penggunaan gadjet dan gantikan dengan aktiviti riadah + Bersenam sekurang-kurangnya 2-3 kali seminggu, tambah kekerapan senaman jika perlu + Dapat meningkatkan kekuatan otot, fleksibiliti dan ketahanan otot + Contoh senaman : regangan/bangkit tubi (10)"
         },
 
         'pemakanan_tidak_seimbang': {
-            'Risiko_Rendah': "✅ **TERUSKAN amalan**: Kawal saiz hidangan, kurangkan makanan diproses dan bergula",
-            'Risiko_Sederhana': "🎯 **PANTAU pemakanan**: Perancangan makanan + diary pemakanan + konsultasi nutrien",
-            'Risiko_Tinggi': "🚨 **SEGERA ubah**: Diet terapeutik + konsultasi berkala dengan pakar dietetik"
+            'Risiko_Rendah': "✅ **TERUSKAN amalan**: Teruskan mengambil makanan berkhasiat dan seimbang + ",
+            'Risiko_Sederhana': "🎯 **PANTAU pemakanan**: Pantau pengambilan gula dan lemak + Pastikan meminum air kosong sekurang-kurangnya 8 gelas sehari",
+            'Risiko_Tinggi': "🚨 **SEGERA ubah**: Amalkan pengambilan makanan berkhasiat dan seimbang + Kurangkan pengambilan gula tambahan dan lemak berlebihan + Banyakkan minum air kosong sekurang-kurangnya 8 gelas sehari + Makan apabila lapar, berhenti sebelum kenyang"
         },
 
         'tidur_tidak_cukup': {
-            'Risiko_Rendah': "✅ **TERUSKAN tidur berkualiti**: Kekalkan jadual tidur 7-8 jam setiap malam",
-            'Risiko_Sederhana': "🎯 **PANTAU pola tidur**: Bengkel kebersihan tidur + penjejakan kualiti tidur",
-            'Risiko_Tinggi': "🚨 **SEGERA perbaiki**: Terapi tidur + penilaian perubatan untuk gangguan tidur"
+            'Risiko_Rendah': "✅ **TERUSKAN tidur berkualiti**: Kekalkan tidur yang mencukupi + Kekalkan menyelaras waktu tidur anda + Kekalkan tidur dalam persekitaran yang sesuai ",
+            'Risiko_Sederhana': "🎯 **PANTAU pola tidur**: Elakkan mengambil makanan yang berat beberapa jam sebelum tidur + Elakkan mengambil nikotin, kaffein dan alkohol + Sediakan persekitaran yang sesuai sebelum tidur + Sediakan badan anda untuk tidur",
+            'Risiko_Tinggi': "🚨 **SEGERA perbaiki**: Lakukan aktiviti ringan sebelum tidur + Tidak mengambil makanan yang berat beberapa jam sebelum tidur + Tidak mengambil nikotin, kaffein dan alkohol + Sediakan persekitaran yang sesuai sebelum tidur"
         },
 
         'sejarah_keluarga': {
-            'Risiko_Rendah': "✅ **TERUSKAN pencegahan**: Saringan berkala + kekalkan gaya hidup sihat",
-            'Risiko_Sederhana': "🎯 **PANTAU risiko genetik**: Pemeriksaan kesihatan berkala + langkah pencegahan",
-            'Risiko_Tinggi': "🚨 **SEGERA ambil tindakan**: Penilaian risiko genetik menyeluruh + konsultasi pakar"
+            'Risiko_Rendah': "✅ **TERUSKAN pencegahan**: Saringan kendiri berkala + kekalkan gaya hidup sihat",
+            'Risiko_Sederhana': "🎯 **PANTAU risiko genetik**: Mengambil tahu sejarah keluarga terhadap obesiti + Memantau gaya hidup",
+            'Risiko_Tinggi': "🚨 **SEGERA ambil tindakan**: Penilaian risiko genetik secara menyeluruh + konsultasi pakar di klinik kesihatan bagi menangani risiko obesiti"
         },
 
-        'stress_tinggi': {
-            'Risiko_Rendah': "✅ **TERUSKAN kawalan stress**: Teknik relaksasi + keseimbangan kerja-hidup",
-            'Risiko_Sederhana': "🎯 **PANTAU tahap stress**: Program pengurusan stress + kaunseling",
-            'Risiko_Tinggi': "🚨 **SEGERA urus stress**: Terapi intensif + intervensi perubatan jika diperlukan"
-        },
+
 
         'perubahan_berat': {
             'Risiko_Rendah': "✅ **TERUSKAN stabil**: Pantau berat badan bulanan + kekalkan gaya hidup aktif",
-            'Risiko_Sederhana': "🎯 **PANTAU trend berat**: Penjejakan berat mingguan + pelarasan pemakanan",
-            'Risiko_Tinggi': "🚨 **SEGERA stabilkan**: Pengurusan berat badan perubatan + penilaian hormon"
+            'Risiko_Sederhana': "🎯 **PANTAU trend berat**: Pantaulah berat badan anda sekali seminggu + Mengamalkan gaya hidup sihat",
+            'Risiko_Tinggi': "🚨 **SEGERA stabilkan**: Pengurusan berat badan harus dilakukan"
         },
 
         'umur_risiko': {
-            'Risiko_Rendah': "✅ **TERUSKAN kesedaran**: Pendidikan kesihatan berterusan untuk pengekalan",
-            'Risiko_Sederhana': "🎯 **PANTAU perubahan**: Pemerhatian perubahan metabolik berkaitan usia",
-            'Risiko_Tinggi': "🚨 **SEGERA adaptasi**: Penyesuaian gaya hidup untuk perubahan metabolik usia"
+            'Risiko_Rendah': "✅ **TERUSKAN kesedaran**: Mengambil tahu tentang obesiti dan cara mencegah",
+            'Risiko_Sederhana': "🎯 **PANTAU perubahan**: Membuat pemerhatian terhadap perubahan metabolik berkaitan usia",
+            'Risiko_Tinggi': "🚨 **SEGERA adaptasi**: Menyesuaikan gaya hidup sihat untuk selari dengan perubahan metabolik usia"
         }
     }
 
@@ -100,7 +96,6 @@ def analyze_user_factors(user_data):
         'pemakanan_tidak_seimbang': False,
         'tidur_tidak_cukup': False,
         'sejarah_keluarga': False,
-        'stress_tinggi': False,
         'perubahan_berat': False,
         'umur_risiko': False
     }
@@ -129,11 +124,7 @@ def analyze_user_factors(user_data):
         if user_data['Adakah_anda_mempunyai_sejarah_keluarga_yang_menghidap_diabetes'] == 1:
             factors['sejarah_keluarga'] = True
 
-    # 5. Stress tinggi (dianggarkan dari masalah tidur)
-    if 'Adakah_anda_mengalami_kesukaran_untuk_tidur_atau_mengekalkan_tidur' in user_data:
-        sleep_problem = user_data['Adakah_anda_mengalami_kesukaran_untuk_tidur_atau_mengekalkan_tidur']
-        if sleep_problem in [1, 2, 3]:  # Sentiasa, Kadang-Kadang, Jarang
-            factors['stress_tinggi'] = True
+
 
     # 6. Perubahan berat
     if 'Adakah_berat_badan_anda_berubah_secara_ketara_dalam_setahun_yang_lalu' in user_data:

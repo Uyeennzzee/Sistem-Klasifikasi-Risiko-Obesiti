@@ -612,6 +612,21 @@ def predict():
         if '_' in prediction_label:
             prediction_label = prediction_label.replace('_', ' ')
 
+        # 🔧 PELARASAN RISIKO (High → Medium jika faktor risiko rendah)
+        faktor_risiko = 0
+        if data.get('Umur', 0) > 30:
+            faktor_risiko += 1
+        if data.get('Berapa_kerap_anda_melakukan_aktiviti_fizikal_atau_senaman_dalam_seminggu', 0) < 2:
+            faktor_risiko += 1
+        if data.get('Berapa_jam_tidur_anda_setiap_malam', 0) < 6:
+            faktor_risiko += 1
+        if data.get('Adakah_anda_kerap_mengambil_makanan_segera_atau_makanan_diproses', 0) in [1, 2]:
+            faktor_risiko += 1
+
+        # Jika model ramal Risiko Tinggi tapi faktor_risiko ≤ 2, ubah jadi Risiko Sederhana
+        #if prediction_label.strip().lower() == 'risiko tinggi' and faktor_risiko <= 1:
+         #   prediction_label = 'Risiko Sederhana'
+
         # ==============================================
         # 🎯 INTERVENTION SYSTEM - MULA DI SINI
         # ==============================================
